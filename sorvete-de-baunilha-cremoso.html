@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorvete de Baunilha Cremoso - Sabora</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Sabora</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="receitas.html">Receitas</a></li>
+          <li class="nav-item"><a class="nav-link" href="nova-receita.html">Adicionar Receita</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Entrar</a></li>
+          <li class="nav-item"><a class="nav-link" href="perfil.html">Perfil</a></li>
+          <li class="nav-item"><button class="btn btn-outline-light ms-2" id="themeToggle"><i class="bi bi-moon"></i></button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="container my-5">
+    <div class="card">
+      <img src="https://www.foodandwine.com/thmb/QnTrAIt3aY1g4ToQEk-jULmKMsQ=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/vanilla-ice-cream-FT-RECIPE0324-cebca493f53c4431a0049ea65bfb4796.jpg" class="card-img-top" alt="Sorvete de Baunilha Cremoso" style="height: 300px; object-fit: cover;">
+      <div class="card-body">
+        <h2>Sorvete de Baunilha Cremoso</h2>
+        <p class="text-muted">Categoria: Sobremesa • Autor: Admin</p>
+        <p>Sorvete caseiro cremoso para dias quentes.</p>
+        <h4>Ingredientes</h4>
+        <ul class="list-group list-group-flush mb-3">
+          <li class="list-group-item">500ml leite</li>
+          <li class="list-group-item">200ml creme de leite</li>
+          <li class="list-group-item">1 fava de baunilha</li>
+          <li class="list-group-item">100g açúcar</li>
+        </ul>
+        <h4>Modo de Preparo</h4>
+        <ol class="list-group list-group-numbered">
+          <li class="list-group-item">Aquecer leite com baunilha e açúcar</li>
+          <li class="list-group-item">Adicionar creme e misturar</li>
+          <li class="list-group-item">Congelar por 4 horas, mexendo a cada hora</li>
+        </ol>
+        <div class="mt-4">
+          <button class="btn btn-outline-danger" id="favBtn">
+            <i class="bi bi-heart"></i> Favoritar
+          </button>
+          <a class="btn btn-warning" href="denuncia.html?id=6">Denunciar</a>
+        </div>
+        <h4 class="mt-5">Comentários</h4>
+        <div id="commentsList">
+          <!-- Renderizado via JS -->
+        </div>
+        <form id="formComment" class="mt-3">
+          <div class="input-group">
+            <textarea class="form-control" id="commentText" rows="2" placeholder="Adicione um comentário..." required></textarea>
+            <button type="submit" class="btn btn-primary">Enviar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-dark text-white text-center py-3">
+    <p>© 2025 Sabora - Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const id = '6';
+    const r = app.findRecipe(id);
+    if (r) {
+      const isFavorite = app.isFav(id);
+      document.getElementById('favBtn').innerHTML = `
+        <i class="bi bi-heart${isFavorite ? '-fill' : ''}"></i> ${isFavorite ? 'Remover Favorito' : 'Favoritar'}
+      `;
+      document.getElementById('favBtn').classList.toggle('btn-danger', isFavorite);
+      document.getElementById('favBtn').classList.toggle('btn-outline-danger', !isFavorite);
+      document.getElementById('favBtn').addEventListener('click', () => {
+        app.toggleFav(id);
+        location.reload();
+      });
+
+      document.getElementById('commentsList').innerHTML = r.comments.length === 0 ? '<p class="text-muted">Nenhum comentário ainda.</p>' : r.comments.map(c => `
+        <div class="card mb-2">
+          <div class="card-body">
+            <strong>${c.nome}</strong> <small class="text-muted">${new Date(c.data).toLocaleString()}</small>
+            <p>${c.texto}</p>
+          </div>
+        </div>`).join('');
+
+      document.getElementById('formComment').addEventListener('submit', e => {
+        e.preventDefault();
+        const texto = document.getElementById('commentText').value;
+        const res = app.addComment(id, texto);
+        if (res.ok) location.reload();
+      });
+    }
+  });
+  </script>
+</body>
+</html>

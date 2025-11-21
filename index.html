@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sabora - Início</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Sabora</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item active"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="receitas.html">Receitas</a></li>
+          <li class="nav-item"><a class="nav-link" href="nova-receita.html">Adicionar Receita</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Entrar</a></li>
+          <li class="nav-item"><a class="nav-link" href="perfil.html">Perfil</a></li>
+          <li class="nav-item"><button class="btn btn-outline-light ms-2" id="themeToggle"><i class="bi bi-moon"></i></button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <h1 class="display-4">Bem-vindo ao Sabora</h1>
+      <p class="lead">Descubra, crie e compartilhe receitas deliciosas com facilidade.</p>
+      <a href="receitas.html" class="btn btn-light btn-lg">Explorar Receitas</a>
+    </div>
+  </section>
+
+  <section class="container my-5">
+    <h2 class="text-center mb-4">Categorias Populares</h2>
+    <div class="row text-center">
+      <div class="col-md-3 mb-3"><a href="receitas.html?cat=Sobremesa" class="btn btn-outline-primary w-100">Sobremesas</a></div>
+      <div class="col-md-3 mb-3"><a href="receitas.html?cat=Entrada" class="btn btn-outline-primary w-100">Entradas</a></div>
+      <div class="col-md-3 mb-3"><a href="receitas.html?cat=Principal" class="btn btn-outline-primary w-100">Pratos Principais</a></div>
+      <div class="col-md-3 mb-3"><a href="receitas.html?cat=Bebida" class="btn btn-outline-primary w-100">Bebidas</a></div>
+    </div>
+  </section>
+
+  <section class="container my-5">
+    <div class="input-group mb-4">
+      <input type="text" class="form-control" id="busca" placeholder="Buscar por nome ou ingrediente...">
+      <select class="form-select" id="catFilter">
+        <option value="">Todas Categorias</option>
+        <option value="Sobremesa">Sobremesa</option>
+        <option value="Entrada">Entrada</option>
+        <option value="Principal">Principal</option>
+        <option value="Bebida">Bebida</option>
+      </select>
+    </div>
+    <div class="row" id="listaReceitas">
+      <!-- Cards hard-coded para receitas seed -->
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm border-0">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/38/Chocolate_Sour_Cream_Bundt_Cake%2C_March_2008.jpg" class="card-img-top" alt="Bolo de Chocolate Simples" style="height: 200px; object-fit: cover;">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Bolo de Chocolate Simples</h5>
+            <p class="card-text flex-grow-1">Bolo fofinho e fácil de fazer em casa.</p>
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+              <span class="badge bg-secondary">Sobremesa</span>
+              <div>
+                <button class="btn btn-sm btn-outline-danger" id="fav1">
+                  <i class="bi bi-heart"></i>
+                </button>
+                <a href="bolo-de-chocolate-simples.html" class="btn btn-sm btn-primary">Ver detalhes</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm border-0">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/8/88/Nizza-Salat_an_der_F_Mittelmeerk%C3%BCste.JPG" class="card-img-top" alt="Salada Mediterrânea" style="height: 200px; object-fit: cover;">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Salada Mediterrânea</h5>
+            <p class="card-text flex-grow-1">Salada fresca e saudável com ingredientes mediterrâneos.</p>
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+              <span class="badge bg-secondary">Entrada</span>
+              <div>
+                <button class="btn btn-sm btn-outline-danger" id="fav2">
+                  <i class="bi bi-heart"></i>
+                </button>
+                <a href="salada-mediterranea.html" class="btn btn-sm btn-primary">Ver detalhes</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm border-0">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Aglio_e_olio.jpg" class="card-img-top" alt="Macarrão Alho e Óleo" style="height: 200px; object-fit: cover;">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Macarrão Alho e Óleo</h5>
+            <p class="card-text flex-grow-1">Prato rápido e saboroso para o dia a dia.</p>
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+              <span class="badge bg-secondary">Principal</span>
+              <div>
+                <button class="btn btn-sm btn-outline-danger" id="fav3">
+                  <i class="bi bi-heart"></i>
+                </button>
+                <a href="macarrao-alho-e-oleo.html" class="btn btn-sm btn-primary">Ver detalhes</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm border-0">
+          <img src="https://saberhealth.com/wp-content/uploads/2024/09/orange-juice.jpg" class="card-img-top" alt="Suco de Laranja Natural" style="height: 200px; object-fit: cover;">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Suco de Laranja Natural</h5>
+            <p class="card-text flex-grow-1">Suco refrescante rico em vitamina C.</p>
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+              <span class="badge bg-secondary">Bebida</span>
+              <div>
+                <button class="btn btn-sm btn-outline-danger" id="fav4">
+                  <i class="bi bi-heart"></i>
+                </button>
+                <a href="suco-de-laranja-natural.html" class="btn btn-sm btn-primary">Ver detalhes</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm border-0">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/c/c8/Pizza_Margherita_stu_spivack.jpg" class="card-img-top" alt="Pizza Margherita Caseira" style="height: 200px; object-fit: cover;">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Pizza Margherita Caseira</h5>
+            <p class="card-text flex-grow-1">Pizza clássica italiana feita em casa.</p>
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+              <span class="badge bg-secondary">Principal</span>
+              <div>
+                <button class="btn btn-sm btn-outline-danger" id="fav5">
+                  <i class="bi bi-heart"></i>
+                </button>
+                <a href="pizza-margherita-caseira.html" class="btn btn-sm btn-primary">Ver detalhes</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm border-0">
+          <img src="https://www.foodandwine.com/thmb/QnTrAIt3aY1g4ToQEk-jULmKMsQ=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/vanilla-ice-cream-FT-RECIPE0324-cebca493f53c4431a0049ea65bfb4796.jpg" class="card-img-top" alt="Sorvete de Baunilha Cremoso" style="height: 200px; object-fit: cover;">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Sorvete de Baunilha Cremoso</h5>
+            <p class="card-text flex-grow-1">Sorvete caseiro cremoso para dias quentes.</p>
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+              <span class="badge bg-secondary">Sobremesa</span>
+              <div>
+                <button class="btn btn-sm btn-outline-danger" id="fav6">
+                  <i class="bi bi-heart"></i>
+                </button>
+                <a href="sorvete-de-baunilha-cremoso.html" class="btn btn-sm btn-primary">Ver detalhes</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Aqui viriam receitas dinâmicas do LocalStorage via JS, mas como está vazio, só as seed -->
+    </div>
+  </section>
+
+  <footer class="bg-dark text-white text-center py-3">
+    <p>© 2025 Sabora • Todos os direitos reservados</p>
+    <a href="#" data-doc-link class="text-white">Documentação do Projeto</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+  <script>
+  // Script para favoritos nas cards estáticas (sem LocalStorage completo)
+  const favBtns = {
+    '1': document.getElementById('fav1'),
+    '2': document.getElementById('fav2'),
+    '3': document.getElementById('fav3'),
+    '4': document.getElementById('fav4'),
+    '5': document.getElementById('fav5'),
+    '6': document.getElementById('fav6')
+  };
+  Object.keys(favBtns).forEach(id => {
+    const btn = favBtns[id];
+    if (btn) {
+      const isFavorite = localStorage.getItem('fav_' + id) === 'true';
+      btn.innerHTML = `<i class="bi bi-heart${isFavorite ? '-fill' : ''}"></i>`;
+      btn.classList.toggle('btn-danger', isFavorite);
+      btn.classList.toggle('btn-outline-danger', !isFavorite);
+      btn.addEventListener('click', () => {
+        const newFav = !isFavorite;
+        localStorage.setItem('fav_' + id, newFav);
+        btn.innerHTML = `<i class="bi bi-heart${newFav ? '-fill' : ''}"></i>`;
+        btn.classList.toggle('btn-danger', newFav);
+        btn.classList.toggle('btn-outline-danger', !newFav);
+      });
+    }
+  });
+  </script>
+</body>
+</html>

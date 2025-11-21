@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adicionar Receita - Sabora</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Sabora</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="receitas.html">Receitas</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="cadastro.html">Cadastro</a></li>
+          <li class="nav-item"><a class="nav-link" href="perfil.html">Perfil</a></li>
+          <li class="nav-item"><button class="btn btn-outline-light ms-2" id="themeToggle"><i class="bi bi-moon"></i></button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="card">
+          <div class="card-body">
+            <h3 class="text-center mb-4">Adicionar Nova Receita</h3>
+            <form id="formNovaReceita">
+              <div class="mb-3">
+                <label for="tituloReceita" class="form-label">Título</label>
+                <input type="text" class="form-control" id="tituloReceita" required>
+              </div>
+              <div class="mb-3">
+                <label for="descricaoReceita" class="form-label">Descrição</label>
+                <textarea class="form-control" id="descricaoReceita" rows="2" required></textarea>
+              </div>
+              <div class="mb-3">
+                <label for="categoriaReceita" class="form-label">Categoria</label>
+                <select class="form-select" id="categoriaReceita" required>
+                  <option value="">Selecione</option>
+                  <option value="Sobremesa">Sobremesa</option>
+                  <option value="Entrada">Entrada</option>
+                  <option value="Principal">Principal</option>
+                  <option value="Bebida">Bebida</option>
+                  <option value="Outros">Outros</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="ingredientesReceita" class="form-label">Ingredientes (separados por vírgula)</label>
+                <textarea class="form-control" id="ingredientesReceita" rows="4" required></textarea>
+              </div>
+              <div class="mb-3">
+                <label for="preparoReceita" class="form-label">Modo de Preparo (passos separados por ;)</label>
+                <textarea class="form-control" id="preparoReceita" rows="4" required></textarea>
+              </div>
+              <div class="mb-3">
+                <label for="imagemReceitaFile" class="form-label">Imagem (upload ou URL)</label>
+                <input type="file" class="form-control" id="imagemReceitaFile" accept="image/*">
+                <input type="text" class="form-control mt-2" id="imagemReceita" placeholder="Ou insira URL da imagem">
+              </div>
+              <button type="submit" class="btn btn-primary w-100">Salvar Receita</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-dark text-white text-center py-3">
+    <p>© 2025 Sabora - Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

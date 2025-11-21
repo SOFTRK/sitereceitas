@@ -1,0 +1,115 @@
+/* =============================
+   STYLE.CSS - Ultimate Premium Plus para Sabora
+   - Integrado com Bootstrap 5.
+   - Tema laranja moderno com gradients, shadows, transitions.
+   - Dark mode support.
+   - Fonts: Poppins para moderno.
+   - Geometric: Bordas retas, grids clean.
+   - Hover effects, animations.
+   - Imagens padronizadas com lazy.
+   ============================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+  --primary: #ff6600;
+  --primary-dark: #cc5200;
+  --secondary: #ff9933;
+  --bg-light: #ffffff;
+  --bg-dark: #121212;
+  --text-light: #0f172a;
+  --text-dark: #e0e0e0;
+  --muted-light: #6b7280;
+  --muted-dark: #9ca3af;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg-light);
+  color: var(--text-light);
+  transition: background 0.3s, color 0.3s;
+}
+
+.dark-mode {
+  background: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+.dark-mode .card {
+  background: #1e1e1e;
+  border-color: #333;
+}
+
+.dark-mode .text-muted {
+  color: var(--muted-dark) !important;
+}
+
+.dark-mode .badge.bg-secondary {
+  background: #333 !important;
+}
+
+.navbar {
+  background: var(--primary) !important;
+}
+
+.card {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+img {
+  transition: opacity 0.3s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+.dark-mode .btn-primary {
+  background: var(--secondary);
+  border-color: var(--secondary);
+}
+
+/* Overrides Bootstrap for theme */
+:root {
+  --bs-primary: var(--primary);
+  --bs-primary-rgb: 255,102,0;
+}
+
+.dark-mode {
+  --bs-body-bg: var(--bg-dark);
+  --bs-body-color: var(--text-dark);
+  --bs-secondary-bg: #1e1e1e;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  color: white;
+  padding: 60px 0;
+  text-align: center;
+}
+
+.hero h1 {
+  font-weight: 700;
+}
+
+/* Utilities */
+.small { font-size: 0.85rem; }
+.center { text-align: center; }
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .hero { padding: 40px 0; }
+  .card img { height: 150px; }
+}
